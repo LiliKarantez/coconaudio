@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cocon, 64 ans — Les Audios des Cœurs à Prendre</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: 'Bai Jamjuree', Arial, sans-serif;
+    font-size: 13px;
+    background:#ede0f5;
+    color:#2d1a40;
+    line-height:1.6;
+  }
+  .topbar {
+    background:linear-gradient(120deg, #5B2A86 0%, #7A3FA0 100%);
+    color:#fff;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 40px;
+  }
+  .topbar .brand { font-size:16px; letter-spacing:0.5px; font-weight:600; }
+  .topbar .brand .coeur { color:#F5C518; }
+  .topbar .signature { font-size:9px; letter-spacing:1px; color:#e4d3f5; margin-top:4px; }
+  .topbar .tag-wrap { text-align:right; }
+  .topbar .tag { font-size:10px; letter-spacing:2px; color:#e4d3f5; }
+  .topbar .date { font-size:8px; letter-spacing:1px; color:#c9adf0; margin-top:4px; }
+
+  .hero {
+    background:linear-gradient(160deg, #4B1F72 0%, #6B3FA0 55%, #3E8E5A 130%);
+    color:#fff;
+    text-align:center;
+    padding:36px 20px 30px;
+  }
+  .hero .label {
+    font-size:10px;
+    letter-spacing:3px;
+    color:#F5C518;
+    margin-bottom:10px;
+    font-weight:600;
+  }
+  .hero h1 {
+    font-weight:600;
+    font-size:28px;
+    margin-bottom:8px;
+  }
+  .hero h1 .age { color:#F5C518; font-style:italic; }
+  .hero .loc {
+    font-size:12px;
+    color:#e4d3f5;
+    margin-bottom:18px;
+  }
+  .chips { display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-bottom:14px; }
+  .chip {
+    font-size:11px;
+    background:rgba(255,255,255,0.12);
+    border:1px solid rgba(255,255,255,0.28);
+    color:#fff;
+    padding:7px 16px;
+    border-radius:20px;
+  }
+  .hero .physique {
+    font-size:12px;
+    color:#ffffff;
+    font-style:italic;
+  }
+
+  .content {
+    max-width:650px;
+    margin:0 auto;
+    padding:40px 20px 20px;
+  }
+  .card {
+    background:#fff;
+    border-left:4px solid #4CAF50;
+    border-radius:4px;
+    padding:22px 24px;
+    margin-bottom:20px;
+    box-shadow:0 1px 3px rgba(45,26,64,0.06);
+  }
+  .card.alt { border-left:4px solid #F5C518; }
+  .card h2 {
+    font-weight:600;
+    font-size:15px;
+    color:#4B1F72;
+    margin-bottom:10px;
+  }
+  .card h2 em { color:#3E8E5A; font-style:italic; font-weight:600; }
+  .card p { font-size:13px; color:#3a2a52; text-align:justify; }
+  .card p + p { margin-top:10px; }
+
+  .two-col { display:flex; gap:16px; }
+  .two-col .card { flex:1; }
+
+  .mots-label {
+    font-size:10px;
+    letter-spacing:1.5px;
+    color:#7a6b8f;
+    margin:18px 0 8px;
+    font-weight:600;
+  }
+  .mots-chips { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:6px; }
+  .mot {
+    font-size:12px;
+    padding:7px 14px;
+    border-radius:14px;
+    color:#fff;
+    font-weight:500;
+  }
+  .mot.elle { background:#6B3FA0; }
+  .mot.amour { background:#3E8E5A; }
+
+  .loisirs-chips { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px; }
+  .loisir {
+    font-size:12px;
+    border:1px solid #d9c8ea;
+    border-radius:14px;
+    padding:7px 14px;
+    color:#3a2a52;
+    background:#faf7ea;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+  }
+
+  .audio-block {
+    background:linear-gradient(135deg, #4B1F72 0%, #3E8E5A 140%);
+    color:#fff;
+    border-radius:6px;
+    padding:30px 24px;
+    text-align:center;
+    margin-bottom:20px;
+  }
+  .audio-block h3 {
+    font-weight:600;
+    font-size:18px;
+    margin-bottom:6px;
+  }
+  .audio-block h3 em { color:#F5C518; font-style:italic; }
+  .audio-block .sub {
+    font-size:12px;
+    color:#e4d3f5;
+    margin-bottom:20px;
+  }
+  .audio-item { margin-bottom:22px; }
+  .audio-item:last-child { margin-bottom:0; }
+  .audio-caption {
+    font-size:11px;
+    letter-spacing:0.5px;
+    color:#F5C518;
+    margin-bottom:8px;
+    font-weight:600;
+  }
+  .audio-pending {
+    font-size:12px;
+    color:#fff;
+    background:rgba(255,255,255,0.1);
+    border:1px dashed rgba(255,255,255,0.35);
+    border-radius:6px;
+    padding:16px;
+  }
+
+  .cta-wrap { text-align:center; margin-bottom:10px; }
+  .cta {
+    display:inline-block;
+    background:#39FF14;
+    color:#1a1a1a;
+    text-decoration:none;
+    font-size:14px;
+    font-weight:700;
+    padding:15px 30px;
+    border-radius:8px;
+    box-shadow:0 3px 10px rgba(57,255,20,0.45);
+  }
+  .cta-note {
+    font-size:10px;
+    color:#7a6b8f;
+    margin-top:8px;
+    margin-bottom:22px;
+  }
+  .cta-whatsapp {
+    display:inline-block;
+    background:#39FF14;
+    color:#1a1a1a;
+    text-decoration:none;
+    font-size:14px;
+    font-weight:700;
+    padding:15px 30px;
+    border-radius:8px;
+    box-shadow:0 3px 10px rgba(57,255,20,0.45);
+  }
+  .cta-pending {
+    display:inline-block;
+    background:#cfd8dc;
+    color:#5a5a5a;
+    font-size:12px;
+    padding:14px 28px;
+    border-radius:6px;
+  }
+
+  footer {
+    text-align:center;
+    font-size:10px;
+    color:#7a6b8f;
+    padding-bottom:30px;
+  }
+  footer p { margin-bottom:4px; }
+
+  .heart-field {
+    position:fixed;
+    top:0; left:0;
+    width:100%; height:100%;
+    pointer-events:none;
+    overflow:hidden;
+    z-index:0;
+  }
+  .heart-shoot {
+    position:absolute;
+    font-size:16px;
+    opacity:0;
+    animation:shoot 6s linear infinite;
+  }
+  .heart-shoot::before { content:"💛"; }
+  .heart-shoot.h2::before { content:"💚"; }
+  .heart-shoot.h3::before { content:"💜"; }
+  @keyframes shoot {
+    0% { transform:translate(0,0) scale(0.6); opacity:0; }
+    8% { opacity:1; }
+    90% { opacity:0.8; }
+    100% { transform:translate(-260px,320px) scale(1); opacity:0; }
+  }
+  .content, .hero, .topbar { position:relative; z-index:1; }
+</style>
+</head>
+<body>
+
+<div class="heart-field">
+  <span class="heart-shoot" style="top:5%; left:15%; animation-delay:0s;"></span>
+  <span class="heart-shoot h2" style="top:12%; left:55%; animation-delay:1.5s;"></span>
+  <span class="heart-shoot h3" style="top:2%; left:80%; animation-delay:3s;"></span>
+  <span class="heart-shoot" style="top:20%; left:35%; animation-delay:4.5s;"></span>
+  <span class="heart-shoot h2" style="top:8%; left:70%; animation-delay:2.2s;"></span>
+  <span class="heart-shoot h3" style="top:15%; left:5%; animation-delay:5.5s;"></span>
+</div>
+
+<div class="topbar">
+  <div>
+    <div class="brand">Les <span class="coeur">Cœurs</span> Solitaires</div>
+    <div class="signature">Lili Karantez · Révélatrice de rencontres</div>
+  </div>
+  <div class="tag-wrap">
+    <div class="tag">AUDIOS DES CŒURS À PRENDRE</div>
+    <div class="date">06/08/2026</div>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="label">PORTRAIT MEMBRE</div>
+  <h1>Cocon, <span class="age">64 ans</span></h1>
+  <div class="loc">Névez · Finistère sud</div>
+  <div class="chips">
+    <div class="chip">Non fumeuse</div>
+    <div class="chip">Mobile en Bretagne</div>
+    <div class="chip">Cherche un homme, 56 à 66 ans</div>
+  </div>
+  <div class="physique">1,69 m · yeux verts · cheveux blonds chatains</div>
+</div>
+
+<div class="content">
+
+  <div class="card">
+    <h2>Qui je <em>suis</em></h2>
+    <p>Je suis une femme sensible, sincère, attentionnée, avec de belles valeurs morales. J'aime l'humour, et j'accorde beaucoup d'importance à la bienveillance, à la sincérité et aux échanges authentiques.</p>
+  </div>
+
+  <div class="card alt">
+    <h2>Ce que je <em>cherche</em></h2>
+    <p>Je souhaite rencontrer un homme attentionné, sincère, respectueux, dynamique et sportif. Tendre et sensible, avec du charme, avec qui je partagerai tendresse, rire, et tellement à dire.</p>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <h2>Ce que j'<em>apporte</em></h2>
+      <p>Dans une relation, s'apporter l'un et l'autre de vraies relations sincères et de complicité.</p>
+      <p>Apporter le dynamisme et l'envie de partage à deux.</p>
+    </div>
+    <div class="card alt">
+      <h2>Mon petit <em>truc</em></h2>
+      <p>Le petit truc, pas facile à écrire, mais la bonne humeur, le côté joyeux, et l'envie de rire et de plaisanter.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Mon <em>quotidien</em></h2>
+    <p>Mes journées ne sont jamais pareilles, elles se font au ressenti. Je fais du sport, ce qui m'apporte du bien être.</p>
+    <p>Ancienne assistante dans le secteur médical, je suis passionnée par les relations humaines.</p>
+  </div>
+
+  <div class="mots-label">TROIS MOTS SUR ELLE</div>
+  <div class="mots-chips">
+    <div class="mot elle">Confiance</div>
+    <div class="mot elle">Passion</div>
+    <div class="mot elle">Bienveillance</div>
+  </div>
+
+  <div class="mots-label">TROIS MOTS SUR L'AMOUR</div>
+  <div class="mots-chips">
+    <div class="mot amour">Tendresse</div>
+    <div class="mot amour">Complicité</div>
+    <div class="mot amour">Partage</div>
+  </div>
+
+  <div class="card alt" style="margin-top:20px;">
+    <h2>Passions & <em>loisirs</em></h2>
+    <div class="loisirs-chips">
+      <span class="loisir">⛵ Mer & voile</span>
+      <span class="loisir">🚴 Vélo</span>
+      <span class="loisir">🍳 Gastronomie</span>
+      <span class="loisir">🎭 Théâtre & spectacles</span>
+      <span class="loisir">📚 Lecture</span>
+      <span class="loisir">🎵 Musique</span>
+      <span class="loisir">✈️ Voyage</span>
+      <span class="loisir">🏃 Running & sport</span>
+      <span class="loisir">🍷 Vins & dégustation</span>
+      <span class="loisir">🌿 Bien-être & nature</span>
+      <span class="loisir">🧘 Yoga & méditation</span>
+      <span class="loisir">🏊 Natation</span>
+    </div>
+    <p>Demeurant pas loin du bord de mer, je profite de la plage pour nager, j'aime beaucoup ces moments de détente. J'aime aussi la campagne et marcher avec mes amies.</p>
+  </div>
+
+  <div class="audio-block">
+    <h3>Écoutez la <em>voix</em> de Cocon</h3>
+    <div class="sub">Prenez le temps de l'écouter, avant de faire connaissance.</div>
+    <div class="audio-item">
+      <div class="audio-caption">ÉCOUTEZ POUR LA PREMIÈRE FOIS COCON</div>
+      <audio controls style="width:100%; max-width:520px;">
+        <source src="https://res.cloudinary.com/ds50h8d1z/video/upload/v1786009669/audio_cocon_1_af2bs2.ogg" type="audio/ogg">
+        Votre navigateur ne supporte pas la lecture audio.
+      </audio>
+    </div>
+  </div>
+
+  <div class="cta-wrap">
+    <a class="cta" href="https://yp.events/a596459d-ed33-4595-83a8-23f11993af17/Mise-en-Relation-avec-SOLEIL-29/ticketing?from=facebook" target="_blank" rel="noopener">Je demande une mise en relation (service payant) auprès de Lili Karantez</a>
+  </div>
+  <div class="cta-note">Paiement sécurisé via Yurplan</div>
+
+  <div class="cta-wrap" style="margin-bottom:36px;">
+    <a class="cta-whatsapp" href="https://wa.me/33633054456" target="_blank" rel="noopener">Je contacte Lili Karantez</a>
+  </div>
+
+  <footer>
+    <p>Lili Karantez® · Les Cœurs Solitaires · SIRET 40149331700069</p>
+    <p>Vos données nous sont confiées. Elles ne seront jamais vendues, jamais partagées.</p>
+    <p>©2026 Lili Karantez — Toute reproduction interdite, même partielle.</p>
+  </footer>
+
+</div>
+
+</body>
+</html>
